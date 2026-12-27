@@ -628,6 +628,103 @@ main {
     <span class="skill">Machine Learning</span>
 
 </footer>
+<!-- =========================
+     FLOATING AI CHAT WIDGET
+========================= -->
+<style>
+  #ai-chat-toggle {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: linear-gradient(135deg, #172b61, #294d96);
+    color: #ffffff;
+    border: none;
+    border-radius: 50px;
+    padding: 13px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(23, 43, 97, 0.35);
+    z-index: 9999;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
 
+  #ai-chat-toggle:hover {
+    transform: translateY(-2px);
+    background: #1d397a;
+  }
+
+  #ai-chat-box {
+    display: none;
+    position: fixed;
+    bottom: 78px;
+    right: 22px;
+    width: 390px;
+    max-width: calc(100vw - 32px);
+    height: 540px;
+    max-height: calc(100vh - 110px);
+    background: #ffffff;
+    border: 1px solid #dbe3ef;
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(13, 23, 42, 0.25);
+    overflow: hidden;
+    z-index: 9999;
+    flex-direction: column;
+  }
+
+  #ai-chat-header {
+    background: #0d172a;
+    color: #ffffff;
+    padding: 11px 15px;
+    font-size: 13.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  #ai-chat-close {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 18px;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  #ai-chat-iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+</style>
+
+<button id="ai-chat-toggle" onclick="toggleAiChat()">💬 Ask My AI</button>
+
+<div id="ai-chat-box">
+  <div id="ai-chat-header">
+    <span>✨ Ask About Ratnajit</span>
+    <button id="ai-chat-close" onclick="toggleAiChat()">✕</button>
+  </div>
+  <iframe
+    id="ai-chat-iframe"
+    src="https://portfolio-k3vcennpgbpmuuoeselzuh.streamlit.app/?embed=true"
+    title="Ratnajit Chakraborty AI Assistant"
+  ></iframe>
+</div>
+
+<script>
+  function toggleAiChat() {
+    const box = document.getElementById("ai-chat-box");
+    const btn = document.getElementById("ai-chat-toggle");
+    if (box.style.display === "flex") {
+      box.style.display = "none";
+      btn.textContent = "💬 Ask My AI";
+    } else {
+      box.style.display = "flex";
+      btn.textContent = "✕ Close Chat";
+    }
+  }
+</script>
 </body>
 </html>
